@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Café & Compás | Bar Café Gourmet</title>
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <!-- Font Awesome para Iconos -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            cafe: {
+                                50: "#fdfbf7",
+                                100: "#f6f0e5",
+                                200: "#e8dac3",
+                                300: "#d5bd9c",
+                                400: "#bca17a",
+                                500: "#a3845b",
+                                600: "#8b6c47",
+                                700: "#6f5336",
+                                800: "#543e2a",
+                                900: "#3c2c1e",
+                                950: "#251a12",
+                            },
+                        },
+                        fontFamily: {
+                            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+                            serif: ['"Playfair Display"', "serif"],
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            /* Estilos personalizados adicionales */
+            .glass-nav {
+                background-color: rgba(37, 26, 18, 0.85);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+            .hero-bg {
+                background-image:
+                    linear-gradient(
+                        rgba(15, 10, 7, 0.75),
+                        rgba(37, 26, 18, 0.95)
+                    ),
+                    url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=1920");
+                background-size: cover;
+                background-position: center;
+            }
+            .wood-pattern {
+                background-color: #251a12;
+                background-image: radial-gradient(
+                    rgba(255, 255, 255, 0.03) 1px,
+                    transparent 0
+                );
+                background-size: 24px 24px;
+            }
+        </style>
+    </head>
+    <body
+        class="bg-cafe-50 text-cafe-900 font-sans selection:bg-cafe-300 selection:text-cafe-950"
+    >
+        <!-- HEADER / NAVEGACIÓN -->
+        <header
+            class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-nav border-b border-cafe-900/20"
+            id="main-header"
+        >
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logotipo -->
+                    <a href="#" class="flex items-center space-x-3 group">
+                        <div
+                            class="w-10 h-10 rounded-full bg-cafe-500 flex items-center justify-center text-white text-xl shadow-lg shadow-cafe-900/50 group-hover:scale-110 transition-transform duration-300"
+                        >
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <div>
+                            <span
+                                class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-cafe-100 block leading-none"
+                                >CAFÉ &</span
+                            >
+                            <span
+                                class="text-xs tracking-[0.2em] uppercase font-semibold text-cafe-400 block mt-1"
+                                >Compás · Bar</span
+                            >
+                        </div>
+                    </a>
+
+                    <!-- Navegación Escritorio -->
+                    <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                        <a
+                            href="index.html"
+                            class="text-cafe-100 hover:text-cafe-300 transition-colors"
+                            >Inicio</a
+                        >
+                        <a
+                            href="#nosotros"
+                            class="text-cafe-100 hover:text-cafe-300 transition-colors"
+                            >Nosotros</a
+                        >
+                        <a
+                            href="#menu"
+                            class="text-cafe-100 hover:text-cafe-300 transition-colors"
+                            >Carta / Menú</a
+                        >
+                        <a
+                            href="#experiencia"
+                            class="text-cafe-100 hover:text-cafe-300 transition-colors"
+                            >Experiencias</a
+                        >
+                        <a
+                            href="#reservas"
+                            class="text-cafe-100 hover:text-cafe-300 transition-colors"
+                            >Reservas</a
+                        >
+                    </nav>
+
+                    <!-- Botón de Acción -->
+                    <div class="hidden md:flex items-center space-x-4">
+                        <button
+                            onclick="openOrderModal()"
+                            class="relative text-cafe-100 hover:text-cafe-300 transition-colors px-3 py-2"
+                        >
+                            <i class="fa-solid fa-receipt text-xl"></i>
+                            <span
+                                id="cart-badge"
+                                class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold hidden"
+                                >0</span
+                            >
+                        </button>
+                        <a
+                            href="#reservas"
+                            class="bg-cafe-500 hover:bg-cafe-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all shadow-md hover:shadow-lg shadow-cafe-950/20"
+                        >
+                            Mesa Directa
+                        </a>
+                    </div>
+
+                    <!-- Botón Menú Móvil -->
+                    <div class="md:hidden flex items-center space-x-4">
+                        <button
+                            onclick="openOrderModal()"
+                            class="relative text-cafe-100 hover:text-cafe-300 transition-colors px-2 py-2"
+                        >
+                            <i class="fa-solid fa-receipt text-xl"></i>
+                            <span
+                                id="cart-badge-mobile"
+                                class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold hidden"
+                                >0</span
+                            >
+                        </button>
+                        <button
+                            id="mobile-menu-btn"
+                            class="text-cafe-100 focus:outline-none p-2 rounded-lg hover:bg-cafe-900/40"
+                        >
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menú Móvil Desplegable -->
+            <div
+                id="mobile-menu"
+                class="hidden md:hidden bg-cafe-950 border-t border-cafe-900/30 px-4 pt-2 pb-6 space-y-3"
+            >
+                <a
+                    href="#inicio"
+                    class="block text-cafe-100 hover:text-cafe-300 py-2 border-b border-cafe-900/20"
+                    >Inicio</a
+                >
+                <a
+                    href="#nosotros"
+                    class="block text-cafe-100 hover:text-cafe-300 py-2 border-b border-cafe-900/20"
+                    >Nosotros</a
+                >
+                <a
+                    href="#menu"
+                    class="block text-cafe-100 hover:text-cafe-300 py-2 border-b border-cafe-900/20"
+                    >Carta / Menú</a
+                >
+                <a
+                    href="#experiencia"
+                    class="block text-cafe-100 hover:text-cafe-300 py-2 border-b border-cafe-900/20"
+                    >Experiencias</a
+                >
+                <a
+                    href="#reservas"
+                    class="block text-cafe-100 hover:text-cafe-300 py-2"
+                    >Reservas</a
+                >
+                <a
+                    href="#reservas"
+                    class="block w-full text-center bg-cafe-500 text-white py-3 rounded-xl font-semibold"
+                    >Reservar una Mesa</a
+                >
+            </div>
+        </header>
+
+        <!-- SECCIÓN HERO -->
+        <section
+            id="inicio"
+            class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden"
+        >
+            <div
+                class="absolute inset-0 bg-gradient-to-t from-cafe-950 to-transparent pointer-events-none"
+            ></div>
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-16 sm:py-24"
+            >
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+                >
+                    <div
+                        class="lg:col-span-7 space-y-6 text-center lg:text-left"
+                    >
+                        <span
+                            class="inline-flex items-center space-x-2 bg-cafe-500/20 text-cafe-300 border border-cafe-500/30 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest"
+                        >
+                            <i
+                                class="fa-solid fa-star text-xs text-cafe-400"
+                            ></i>
+                            <span
+                                >Granos de especialidad & Coctelería de
+                                autor</span
+                            >
+                        </span>
+                        <h1
+                            class="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-bold leading-tight"
+                        >
+                            Donde el buen
+                            <span
+                                class="text-cafe-300 underline decoration-cafe-400 decoration-wavy underline-offset-8"
+                                >café</span
+                            >
+                            se funde con la noche
+                        </h1>
+                        <p
+                            class="text-cafe-200/90 text-lg max-w-xl mx-auto lg:mx-0"
+                        >
+                            Mañanas inspiradas con expresos perfectos y noches
+                            vibrantes con coctelería artesanal y música
+                            acústica. Tu refugio ideal en el corazón de la
+                            ciudad.
+                        </p>
+                        <div
+                            class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4"
+                        >
+                            <a
+                                href="#menu"
+                                class="w-full sm:w-auto text-center bg-cafe-400 hover:bg-cafe-500 text-cafe-950 font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-cafe-500/20"
+                            >
+                                Explorar la Carta
+                            </a>
+                            <a
+                                href="#reservas"
+                                class="w-full sm:w-auto text-center border-2 border-cafe-300/40 text-white hover:bg-white/10 font-semibold px-8 py-3.5 rounded-full transition-all"
+                            >
+                                Reservar Espacio
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Interactiva rápida -->
+                    <div
+                        class="lg:col-span-5 bg-cafe-950/60 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-cafe-800/50 shadow-2xl space-y-6"
+                    >
+                        <h3
+                            class="font-serif text-2xl text-white font-semibold"
+                        >
+                            Horas de Sabores
+                        </h3>
+                        <div class="space-y-4">
+                            <div
+                                class="flex justify-between items-center pb-2 border-b border-cafe-900"
+                            >
+                                <span class="text-cafe-300 font-medium"
+                                    >Lunes a Jueves</span
+                                >
+                                <span class="text-cafe-100"
+                                    >08:00 AM - 10:00 PM</span
+                                >
+                            </div>
+                            <div
+                                class="flex justify-between items-center pb-2 border-b border-cafe-900"
+                            >
+                                <span class="text-cafe-300 font-medium"
+                                    >Viernes y Sábado</span
+                                >
+                                <span class="text-cafe-100"
+                                    >08:00 AM - 02:00 AM</span
+                                >
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-cafe-300 font-medium"
+                                    >Domingo</span
+                                >
+                                <span class="text-cafe-100"
+                                    >09:00 AM - 08:00 PM</span
+                                >
+                            </div>
+                        </div>
+                        <div
+                            class="bg-cafe-900/60 p-4 rounded-2xl flex items-center space-x-4 border border-cafe-800/30"
+                        >
+                            <div
+                                class="w-10 h-10 rounded-full bg-cafe-500/20 text-cafe-400 flex items-center justify-center shrink-0"
+                            >
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <div>
+                                <span
+                                    class="block text-xs uppercase text-cafe-400 font-bold tracking-wider"
+                                    >Hoy en la noche</span
+                                >
+                                <span
+                                    class="text-cafe-100 text-sm font-semibold"
+                                    >Sesión Acústica de Jazz (09:00 PM)</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NOSOTROS -->
+        <section id="nosotros" class="py-24 bg-cafe-100/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+                >
+                    <!-- Imagenes collage -->
+                    <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img
+                                src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=400"
+                                alt="[Café servido con arte latte]"
+                                class="w-full h-64 object-cover rounded-2xl shadow-md"
+                            />
+                            <img
+                                src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=400"
+                                alt="[Interior acogedor del bar]"
+                                class="w-full h-48 object-cover rounded-2xl shadow-md"
+                            />
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <img
+                                src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=400"
+                                alt="[Coctel de autor siendo preparado]"
+                                class="w-full h-48 object-cover rounded-2xl shadow-md"
+                            />
+                            <img
+                                src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=400"
+                                alt="[Detalle de granos de café de especialidad]"
+                                class="w-full h-64 object-cover rounded-2xl shadow-md"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Texto e Historia -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span
+                            class="text-cafe-600 font-bold text-sm uppercase tracking-widest block"
+                            >La Esencia de Compás</span
+                        >
+                        <h2
+                            class="font-serif text-3xl sm:text-4xl lg:text-5xl text-cafe-950 font-bold"
+                        >
+                            Un viaje sensorial desde el grano hasta la copa
+                        </h2>
+                        <p class="text-cafe-800 leading-relaxed">
+                            Nacimos bajo la idea de que los mejores momentos
+                            suceden alrededor de una taza de café excepcional o
+                            de un cóctel perfectamente equilibrado. En
+                            <strong>Café & Compás</strong>, cada grano de café
+                            es seleccionado de fincas sostenibles de origen
+                            único y tostado meticulosamente por nuestros
+                            maestros.
+                        </p>
+                        <p class="text-cafe-800 leading-relaxed">
+                            Cuando el sol se oculta, las luces se atenúan y
+                            nuestro ritmo cambia. Transformamos el ambiente en
+                            un bar íntimo donde el compás de la música envuelve
+                            charlas creativas y risas compartidas.
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-6 pt-4 text-center">
+                            <div
+                                class="p-4 bg-white rounded-2xl shadow-sm border border-cafe-200"
+                            >
+                                <span
+                                    class="block font-serif text-3xl font-bold text-cafe-700"
+                                    >100%</span
+                                >
+                                <span
+                                    class="text-xs text-cafe-600 uppercase font-semibold"
+                                    >Arábica Especial</span
+                                >
+                            </div>
+                            <div
+                                class="p-4 bg-white rounded-2xl shadow-sm border border-cafe-200"
+                            >
+                                <span
+                                    class="block font-serif text-3xl font-bold text-cafe-700"
+                                    >15+</span
+                                >
+                                <span
+                                    class="text-xs text-cafe-600 uppercase font-semibold"
+                                    >Cócteles Únicos</span
+                                >
+                            </div>
+                            <div
+                                class="p-4 bg-white rounded-2xl shadow-sm border border-cafe-200"
+                            >
+                                <span
+                                    class="block font-serif text-3xl font-bold text-cafe-700"
+                                    >6+</span
+                                >
+                                <span
+                                    class="text-xs text-cafe-600 uppercase font-semibold"
+                                    >Artistas en Vivo</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CARTA / MENÚ CON FILTROS E INTERACTIVIDAD DE PEDIDO -->
+        <section id="menu" class="py-24 wood-pattern text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span
+                        class="text-cafe-400 font-bold text-sm uppercase tracking-widest block"
+                        >Nuestras Creaciones</span
+                    >
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold">
+                        La Carta de Sabores
+                    </h2>
+                    <p class="text-cafe-300">
+                        Filtra entre nuestras opciones gourmet para el día o la
+                        noche, agrégalas a tu simulador de pedido para calcular
+                        tu consumo o simular tu cuenta antes de visitarnos.
+                    </p>
+                </div>
+
+                <!-- Filtros de Menú -->
+                <div class="flex flex-wrap justify-center gap-2 mb-12">
+                    <button
+                        onclick="filterMenu('all')"
+                        class="menu-filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-cafe-500 text-white"
+                        id="filter-all"
+                    >
+                        Todo
+                    </button>
+                    <button
+                        onclick="filterMenu('cafe')"
+                        class="menu-filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-cafe-900 text-cafe-300 hover:text-white"
+                        id="filter-cafe"
+                    >
+                        Cafetería Especial
+                    </button>
+                    <button
+                        onclick="filterMenu('coctel')"
+                        class="menu-filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-cafe-900 text-cafe-300 hover:text-white"
+                        id="filter-coctel"
+                    >
+                        Coctelería de Autor
+                    </button>
+                    <button
+                        onclick="filterMenu('postre')"
+                        class="menu-filter-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all bg-cafe-900 text-cafe-300 hover:text-white"
+                        id="filter-postre"
+                    >
+                        Acompañamientos & Postres
+                    </button>
+                </div>
+
+                <!-- Grilla del Menú -->
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                    id="menu-grid"
+                >
+                    <!-- Item 1: Café -->
+                    <div
+                        class="menu-item bg-cafe-950/80 rounded-3xl overflow-hidden border border-cafe-900/40 hover:border-cafe-500/40 transition-all duration-300 flex flex-col justify-between"
+                        data-category="cafe"
+                    >
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-151097252790b-af4f902c2536?auto=format&fit=crop&q=80&w=400"
+                                    alt="[Espresso Tonic de la casa]"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
+                                <span
+                                    class="absolute top-4 left-4 bg-cafe-500 text-white text-xs uppercase tracking-widest font-bold px-3 py-1 rounded-full"
+                                    >Destacado</span
+                                >
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <h3
+                                        class="font-serif text-xl font-bold text-cafe-100"
+                                    >
+                                        Expresso Tónico Imperial
+                                    </h3>
+                                    <span
+                                        class="text-cafe-300 font-bold text-lg"
+                                        >$4.50</span
+                                    >
+                                </div>
+                                <p class="text-sm text-cafe-400">
+                                    Doble carga de espresso de origen, infusión
+                                    de agua tónica premium, rodaja de pomelo
+                                    deshidratado y un toque de menta fresca.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button
+                                onclick="
+                                    addToSimulatedCart(
+                                        'Expresso Tónico Imperial',
+                                        4.5,
+                                    )
+                                "
+                                class="w-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white border border-cafe-500/30 py-2.5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center space-x-2"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Añadir al Pedido</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Café -->
+                    <div
+                        class="menu-item bg-cafe-950/80 rounded-3xl overflow-hidden border border-cafe-900/40 hover:border-cafe-500/40 transition-all duration-300 flex flex-col justify-between"
+                        data-category="cafe"
+                    >
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=400"
+                                    alt="[Café Latte de vainilla y lavanda]"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <h3
+                                        class="font-serif text-xl font-bold text-cafe-100"
+                                    >
+                                        Latte de Lavanda & Vainilla
+                                    </h3>
+                                    <span
+                                        class="text-cafe-300 font-bold text-lg"
+                                        >$3.90</span
+                                    >
+                                </div>
+                                <p class="text-sm text-cafe-400">
+                                    Sutil balance floral con sirope artesanal de
+                                    lavanda orgánica, esencia de vainilla de
+                                    Papantla y leche texturizada perfectamente.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button
+                                onclick="
+                                    addToSimulatedCart(
+                                        'Latte de Lavanda & Vainilla',
+                                        3.9,
+                                    )
+                                "
+                                class="w-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white border border-cafe-500/30 py-2.5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center space-x-2"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Añadir al Pedido</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Cóctel -->
+                    <div
+                        class="menu-item bg-cafe-950/80 rounded-3xl overflow-hidden border border-cafe-900/40 hover:border-cafe-500/40 transition-all duration-300 flex flex-col justify-between"
+                        data-category="coctel"
+                    >
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&q=80&w=400"
+                                    alt="[Espresso Martini de autor]"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
+                                <span
+                                    class="absolute top-4 left-4 bg-cafe-500 text-white text-xs uppercase tracking-widest font-bold px-3 py-1 rounded-full"
+                                    >Firma</span
+                                >
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <h3
+                                        class="font-serif text-xl font-bold text-cafe-100"
+                                    >
+                                        Espresso Martini Compás
+                                    </h3>
+                                    <span
+                                        class="text-cafe-300 font-bold text-lg"
+                                        >$8.50</span
+                                    >
+                                </div>
+                                <p class="text-sm text-cafe-400">
+                                    Vodka macerado con cacao, licor de café
+                                    artesanal, jarabe de piloncillo y un tiro
+                                    fresco de espresso extraído al momento.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button
+                                onclick="
+                                    addToSimulatedCart(
+                                        'Espresso Martini Compás',
+                                        8.5,
+                                    )
+                                "
+                                class="w-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white border border-cafe-500/30 py-2.5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center space-x-2"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Añadir al Pedido</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Cóctel -->
+                    <div
+                        class="menu-item bg-cafe-950/80 rounded-3xl overflow-hidden border border-cafe-900/40 hover:border-cafe-500/40 transition-all duration-300 flex flex-col justify-between"
+                        data-category="coctel"
+                    >
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=400"
+                                    alt="[Cóctel ahumado de mezcal]"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <h3
+                                        class="font-serif text-xl font-bold text-cafe-100"
+                                    >
+                                        Humo de Mezcal & Frutos
+                                    </h3>
+                                    <span
+                                        class="text-cafe-300 font-bold text-lg"
+                                        >$9.00</span
+                                    >
+                                </div>
+                                <p class="text-sm text-cafe-400">
+                                    Mezcal joven de Oaxaca, extracto de frutos
+                                    rojos maduros, jugo de limón amarillo y
+                                    jarabe de romero fresco ahumado en mesa.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button
+                                onclick="
+                                    addToSimulatedCart(
+                                        'Humo de Mezcal & Frutos',
+                                        9.0,
+                                    )
+                                "
+                                class="w-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white border border-cafe-500/30 py-2.5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center space-x-2"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Añadir al Pedido</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: Postre -->
+                    <div
+                        class="menu-item bg-cafe-950/80 rounded-3xl overflow-hidden border border-cafe-900/40 hover:border-cafe-500/40 transition-all duration-300 flex flex-col justify-between"
+                        data-category="postre"
+                    >
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=80&w=400"
+                                    alt="[Tiramisú artesanal]"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <h3
+                                        class="font-serif text-xl font-bold text-cafe-100"
+                                    >
+                                        Tiramisú al Ron de Café
+                                    </h3>
+                                    <span
+                                        class="text-cafe-300 font-bold text-lg"
+                                        >$5.50</span
+                                    >
+                                </div>
+                                <p class="text-sm text-cafe-400">
+                                    Capas delicadas de bizcocho soletilla
+                                    empapadas en café de especialidad y un toque
+                                    de ron selecto, con crema suave de
+                                    mascarpone.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button
+                                onclick="
+                                    addToSimulatedCart(
+                                        'Tiramisú al Ron de Café',
+                                        5.5,
+                                    )
+                                "
+                                class="w-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white border border-cafe-500/30 py-2.5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center space-x-2"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Añadir al Pedido</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: Postre -->
+                    <div
+                        class="menu-item bg-cafe-950/80 rounded-3xl overflow-hidden border border-cafe-900/40 hover:border-cafe-500/40 transition-all duration-300 flex flex-col justify-between"
+                        data-category="postre"
+                    >
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img
+                                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=400"
+                                    alt="[Tostas de aguacate y masa madre]"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                />
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="flex justify-between items-start">
+                                    <h3
+                                        class="font-serif text-xl font-bold text-cafe-100"
+                                    >
+                                        Tosta de Aguacate & Queso de Cabra
+                                    </h3>
+                                    <span
+                                        class="text-cafe-300 font-bold text-lg"
+                                        >$6.20</span
+                                    >
+                                </div>
+                                <p class="text-sm text-cafe-400">
+                                    Pan de masa madre tostado, aguacate cremoso
+                                    sazonado, queso de cabra desmenuzado,
+                                    tomates cherry confitados y reducción
+                                    balsámica.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button
+                                onclick="
+                                    addToSimulatedCart(
+                                        'Tosta de Aguacate & Queso de Cabra',
+                                        6.2,
+                                    )
+                                "
+                                class="w-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white border border-cafe-500/30 py-2.5 rounded-2xl text-sm font-semibold transition-all flex items-center justify-center space-x-2"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Añadir al Pedido</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN EXPERIENCIA / EVENTOS / TESTIMONIOS -->
+        <section id="experiencia" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <span
+                        class="text-cafe-600 font-bold text-sm uppercase tracking-widest block"
+                        >Ambiente y Comunidad</span
+                    >
+                    <h2
+                        class="font-serif text-4xl sm:text-5xl font-bold text-cafe-950"
+                    >
+                        Mucho más que una cafetería
+                    </h2>
+                    <p class="text-cafe-700">
+                        Nos esforzamos por crear un espacio donde la cultura, el
+                        arte y la convivencia formen la melodía de tu día a día.
+                        Descubre lo que dicen de nosotros.
+                    </p>
+                </div>
+
+                <!-- Grilla de Características y Eventos -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                    <div
+                        class="bg-cafe-50 p-8 rounded-3xl border border-cafe-200/50 space-y-4 hover:shadow-lg transition-shadow"
+                    >
+                        <div
+                            class="w-12 h-12 bg-cafe-500/10 text-cafe-600 rounded-2xl flex items-center justify-center text-xl"
+                        >
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cafe-950">
+                            WiFi de Alta Velocidad
+                        </h3>
+                        <p class="text-cafe-700 text-sm leading-relaxed">
+                            Zonas dedicadas para teletrabajo y reuniones
+                            creativas con múltiples conectores de energía y un
+                            café ilimitado a tu alcance.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-cafe-50 p-8 rounded-3xl border border-cafe-200/50 space-y-4 hover:shadow-lg transition-shadow"
+                    >
+                        <div
+                            class="w-12 h-12 bg-cafe-500/10 text-cafe-600 rounded-2xl flex items-center justify-center text-xl"
+                        >
+                            <i class="fa-solid fa-guitar"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cafe-950">
+                            Noches Acústicas
+                        </h3>
+                        <p class="text-cafe-700 text-sm leading-relaxed">
+                            Cada viernes y sábado, artistas locales de jazz,
+                            soul y folk se presentan de manera íntima para
+                            ambientar tus brindis.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-cafe-50 p-8 rounded-3xl border border-cafe-200/50 space-y-4 hover:shadow-lg transition-shadow"
+                    >
+                        <div
+                            class="w-12 h-12 bg-cafe-500/10 text-cafe-600 rounded-2xl flex items-center justify-center text-xl"
+                        >
+                            <i class="fa-solid fa-whiskey-glass"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cafe-950">
+                            Catas & Talleres
+                        </h3>
+                        <p class="text-cafe-700 text-sm leading-relaxed">
+                            Aprende sobre barismo profesional, catas de café o
+                            mixología de autor de la mano de nuestros
+                            profesionales de barra.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Carrusel/Bloques de Opiniones -->
+                <div
+                    class="bg-cafe-900 text-white rounded-[2.5rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl"
+                >
+                    <div
+                        class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-cafe-500/10 blur-3xl"
+                    ></div>
+
+                    <h3
+                        class="font-serif text-3xl font-bold mb-8 text-center sm:text-left text-cafe-100"
+                    >
+                        La Experiencia de Clientes
+                    </h3>
+
+                    <div
+                        class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10"
+                    >
+                        <div
+                            class="bg-cafe-950/50 p-6 rounded-2xl border border-cafe-800/40 space-y-4"
+                        >
+                            <div
+                                class="flex items-center space-x-1 text-cafe-400"
+                            >
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-cafe-300 italic text-sm">
+                                "Un lugar mágico en la ciudad. Voy por la tarde
+                                a trabajar mientras disfruto de su latte de
+                                lavanda y suelo quedarme con mis amigos al caer
+                                la noche por sus espectaculares cócteles con
+                                mezcal."
+                            </p>
+                            <div class="flex items-center space-x-3 pt-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-cafe-500 flex items-center justify-center font-bold text-sm text-white"
+                                >
+                                    MV
+                                </div>
+                                <div>
+                                    <span
+                                        class="block font-semibold text-cafe-100 text-sm"
+                                        >Mariana Valdés</span
+                                    >
+                                    <span class="block text-xs text-cafe-400"
+                                        >Diseñadora Creativa</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-cafe-950/50 p-6 rounded-2xl border border-cafe-800/40 space-y-4"
+                        >
+                            <div
+                                class="flex items-center space-x-1 text-cafe-400"
+                            >
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-cafe-300 italic text-sm">
+                                "El Espresso Martini que preparan aquí es de
+                                otro nivel, realmente usan café espresso fresco,
+                                se nota la diferencia. Además el ambiente
+                                acústico los viernes te hace desconectar por
+                                completo."
+                            </p>
+                            <div class="flex items-center space-x-3 pt-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-cafe-500 flex items-center justify-center font-bold text-sm text-white"
+                                >
+                                    CH
+                                </div>
+                                <div>
+                                    <span
+                                        class="block font-semibold text-cafe-100 text-sm"
+                                        >Carlos Herrera</span
+                                    >
+                                    <span class="block text-xs text-cafe-400"
+                                        >Sommelier Amante</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN RESERVAS / UBICACIÓN -->
+        <section id="reservas" class="py-24 bg-cafe-100/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch"
+                >
+                    <!-- Formulario de Reservas -->
+                    <div
+                        class="lg:col-span-7 bg-white rounded-3xl p-8 shadow-md border border-cafe-200/60 flex flex-col justify-between"
+                    >
+                        <div>
+                            <span
+                                class="text-cafe-600 font-bold text-sm uppercase tracking-widest block mb-2"
+                                >Asegura tu Espacio</span
+                            >
+                            <h2
+                                class="font-serif text-3xl sm:text-4xl font-bold text-cafe-950 mb-6"
+                            >
+                                Reservas en línea
+                            </h2>
+
+                            <form
+                                id="reservation-form"
+                                onsubmit="handleReservation(event)"
+                                class="space-y-6"
+                            >
+                                <div
+                                    class="grid grid-cols-1 sm:grid-cols-2 gap-4"
+                                >
+                                    <div class="space-y-2">
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                            >Nombre Completo</label
+                                        >
+                                        <input
+                                            type="text"
+                                            required
+                                            placeholder="Tu nombre"
+                                            class="w-full px-4 py-3 bg-cafe-50 border border-cafe-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cafe-500/50"
+                                        />
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                            >Correo Electrónico</label
+                                        >
+                                        <input
+                                            type="email"
+                                            required
+                                            placeholder="tu@correo.com"
+                                            class="w-full px-4 py-3 bg-cafe-50 border border-cafe-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cafe-500/50"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="grid grid-cols-1 sm:grid-cols-3 gap-4"
+                                >
+                                    <div class="space-y-2">
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                            >Fecha</label
+                                        >
+                                        <input
+                                            type="date"
+                                            required
+                                            class="w-full px-4 py-3 bg-cafe-50 border border-cafe-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cafe-500/50"
+                                        />
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                            >Hora sugerida</label
+                                        >
+                                        <select
+                                            required
+                                            class="w-full px-4 py-3 bg-cafe-50 border border-cafe-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cafe-500/50"
+                                        >
+                                            <option value="16:00">
+                                                04:00 PM
+                                            </option>
+                                            <option value="18:00">
+                                                06:00 PM
+                                            </option>
+                                            <option value="20:00">
+                                                08:00 PM
+                                            </option>
+                                            <option value="22:00">
+                                                10:00 PM
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label
+                                            class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                            >Personas</label
+                                        >
+                                        <select
+                                            required
+                                            class="w-full px-4 py-3 bg-cafe-50 border border-cafe-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cafe-500/50"
+                                        >
+                                            <option value="1">1 Persona</option>
+                                            <option value="2" selected>
+                                                2 Personas
+                                            </option>
+                                            <option value="4">
+                                                4 Personas
+                                            </option>
+                                            <option value="6">
+                                                6+ Personas
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                        >Preferencia de Zona</label
+                                    >
+                                    <div
+                                        class="grid grid-cols-1 sm:grid-cols-3 gap-2"
+                                    >
+                                        <label
+                                            class="flex items-center space-x-3 p-3 bg-cafe-50 border border-cafe-200 rounded-xl cursor-pointer hover:bg-cafe-100 transition-colors"
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="zona"
+                                                value="barra"
+                                                checked
+                                                class="text-cafe-500 focus:ring-cafe-500"
+                                            />
+                                            <span class="text-sm font-semibold"
+                                                >Cerca de Barra</span
+                                            >
+                                        </label>
+                                        <label
+                                            class="flex items-center space-x-3 p-3 bg-cafe-50 border border-cafe-200 rounded-xl cursor-pointer hover:bg-cafe-100 transition-colors"
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="zona"
+                                                value="terraza"
+                                                class="text-cafe-500 focus:ring-cafe-500"
+                                            />
+                                            <span class="text-sm font-semibold"
+                                                >Terraza Libre</span
+                                            >
+                                        </label>
+                                        <label
+                                            class="flex items-center space-x-3 p-3 bg-cafe-50 border border-cafe-200 rounded-xl cursor-pointer hover:bg-cafe-100 transition-colors"
+                                        >
+                                            <input
+                                                type="radio"
+                                                name="zona"
+                                                value="salon"
+                                                class="text-cafe-500 focus:ring-cafe-500"
+                                            />
+                                            <span class="text-sm font-semibold"
+                                                >Salón Íntimo</span
+                                            >
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label
+                                        class="text-xs font-bold uppercase tracking-wider text-cafe-700"
+                                        >Notas Especiales / Cumpleaños</label
+                                    >
+                                    <textarea
+                                        rows="2"
+                                        placeholder="Opcional..."
+                                        class="w-full px-4 py-3 bg-cafe-50 border border-cafe-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cafe-500/50"
+                                    ></textarea>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    class="w-full bg-cafe-600 hover:bg-cafe-700 text-white font-bold py-4 rounded-xl shadow-lg transition-all"
+                                >
+                                    Confirmar Solicitud de Reserva
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Ubicación e Información de Contacto -->
+                    <div
+                        class="lg:col-span-5 bg-cafe-950 text-white rounded-3xl p-8 border border-cafe-900 flex flex-col justify-between"
+                    >
+                        <div class="space-y-6">
+                            <span
+                                class="text-cafe-400 font-bold text-sm uppercase tracking-widest block"
+                                >¿Dónde estamos?</span
+                            >
+                            <h3
+                                class="font-serif text-3xl font-bold text-cafe-100"
+                            >
+                                Visítanos en el Centro Histórico
+                            </h3>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-start space-x-3">
+                                    <i
+                                        class="fa-solid fa-location-dot text-cafe-400 mt-1"
+                                    ></i>
+                                    <span
+                                        >Avenida del Compás 124, Junto a la
+                                        Plaza de San Agustín</span
+                                    >
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i
+                                        class="fa-solid fa-phone text-cafe-400 mt-1"
+                                    ></i>
+                                    <span
+                                        >+34 912 345 678 | +34 600 123 456</span
+                                    >
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i
+                                        class="fa-solid fa-envelope text-cafe-400 mt-1"
+                                    ></i>
+                                    <span>hola@cafecompasbar.com</span>
+                                </div>
+                            </div>
+
+                            <!-- Simulación interactiva de Mapa usando SVG para evitar llamadas API externas rotas -->
+                            <div
+                                class="relative w-full h-48 rounded-2xl bg-cafe-900 border border-cafe-800 overflow-hidden group"
+                            >
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center opacity-25"
+                                >
+                                    <svg
+                                        class="w-full h-full"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <line
+                                            x1="10"
+                                            y1="10"
+                                            x2="400"
+                                            y2="200"
+                                            stroke="white"
+                                            stroke-width="2"
+                                        />
+                                        <line
+                                            x1="50"
+                                            y1="200"
+                                            x2="350"
+                                            y2="10"
+                                            stroke="white"
+                                            stroke-width="1"
+                                        />
+                                        <line
+                                            x1="100"
+                                            y1="10"
+                                            x2="100"
+                                            y2="200"
+                                            stroke="white"
+                                            stroke-width="3"
+                                        />
+                                        <line
+                                            x1="280"
+                                            y1="10"
+                                            x2="280"
+                                            y2="200"
+                                            stroke="white"
+                                            stroke-width="2.5"
+                                        />
+                                        <circle
+                                            cx="200"
+                                            cy="100"
+                                            r="80"
+                                            stroke="white"
+                                            stroke-width="1"
+                                            fill="none"
+                                            stroke-dasharray="5,5"
+                                        />
+                                    </svg>
+                                </div>
+                                <div
+                                    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center z-10"
+                                >
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-cafe-500 text-white flex items-center justify-center shadow-lg animate-bounce mx-auto"
+                                    >
+                                        <i
+                                            class="fa-solid fa-location-dot text-xl"
+                                        ></i>
+                                    </div>
+                                    <span
+                                        class="bg-cafe-950 px-3 py-1 rounded-full text-xs font-bold border border-cafe-800 text-cafe-200 mt-2 inline-block"
+                                        >¡Estamos aquí!</span
+                                    >
+                                </div>
+                                <div
+                                    class="absolute bottom-2 left-2 bg-cafe-950/90 text-[10px] text-cafe-400 px-2 py-0.5 rounded border border-cafe-800"
+                                >
+                                    Mapa Interactivo Simulado
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="pt-8 border-t border-cafe-900 mt-8 space-y-4"
+                        >
+                            <span
+                                class="block text-xs uppercase text-cafe-400 font-bold tracking-wider"
+                                >Síguenos en nuestras redes</span
+                            >
+                            <div class="flex space-x-4">
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 rounded-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white flex items-center justify-center transition-colors"
+                                >
+                                    <i
+                                        class="fa-brands fa-instagram text-lg"
+                                    ></i>
+                                </a>
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 rounded-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white flex items-center justify-center transition-colors"
+                                >
+                                    <i
+                                        class="fa-brands fa-facebook-f text-lg"
+                                    ></i>
+                                </a>
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 rounded-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white flex items-center justify-center transition-colors"
+                                >
+                                    <i class="fa-brands fa-tiktok text-lg"></i>
+                                </a>
+                                <a
+                                    href="#"
+                                    class="w-10 h-10 rounded-full bg-cafe-900 hover:bg-cafe-500 text-cafe-200 hover:text-white flex items-center justify-center transition-colors"
+                                >
+                                    <i class="fa-brands fa-spotify text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer
+            class="bg-cafe-950 text-cafe-400 border-t border-cafe-900 py-12"
+        >
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                    <!-- Columna 1 -->
+                    <div class="space-y-4">
+                        <a href="#" class="flex items-center space-x-3 group">
+                            <div
+                                class="w-10 h-10 rounded-full bg-cafe-500 flex items-center justify-center text-white text-xl"
+                            >
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <span
+                                class="font-serif text-xl font-bold tracking-wide text-cafe-100"
+                                >CAFÉ & COMPÁS</span
+                            >
+                        </a>
+                        <p class="text-sm">
+                            La mezcla perfecta de tus mañanas creativas y tus
+                            noches inolvidables. Granos premium y cócteles
+                            artesanales.
+                        </p>
+                    </div>
+
+                    <!-- Columna 2 -->
+                    <div class="space-y-4">
+                        <h4
+                            class="text-sm font-bold uppercase tracking-wider text-cafe-100"
+                        >
+                            Atajos Rápidos
+                        </h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>
+                                <a
+                                    href="#inicio"
+                                    class="hover:text-white transition-colors"
+                                    >Inicio</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#nosotros"
+                                    class="hover:text-white transition-colors"
+                                    >Nosotros</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#menu"
+                                    class="hover:text-white transition-colors"
+                                    >Carta / Menú</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="#experiencia"
+                                    class="hover:text-white transition-colors"
+                                    >Experiencias</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna 3 -->
+                    <div class="space-y-4">
+                        <h4
+                            class="text-sm font-bold uppercase tracking-wider text-cafe-100"
+                        >
+                            Menú Popular
+                        </h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>Espresso Tonic</li>
+                            <li>Latte Lavanda</li>
+                            <li>Espresso Martini</li>
+                            <li>Postres Caseros</li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna 4 -->
+                    <div class="space-y-4">
+                        <h4
+                            class="text-sm font-bold uppercase tracking-wider text-cafe-100"
+                        >
+                            Políticas & Más
+                        </h4>
+                        <p class="text-sm">
+                            Diseño adaptable, moderno y optimizado para una
+                            experiencia gastronómica digital interactiva.
+                        </p>
+                        <div
+                            class="p-3 bg-cafe-900 rounded-xl border border-cafe-800 text-xs flex items-center space-x-2"
+                        >
+                            <i
+                                class="fa-solid fa-shield-halved text-cafe-400"
+                            ></i>
+                            <span>Establecimiento Seguro Covid-Free</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="border-t border-cafe-900 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs"
+                >
+                    <span
+                        >© 2026 Café & Compás. Todos los derechos
+                        reservados.</span
+                    >
+                    <span class="mt-4 sm:mt-0"
+                        >Diseñado con
+                        <i class="fa-solid fa-heart text-red-500"></i> para
+                        amantes del buen vivir.</span
+                    >
+                </div>
+            </div>
+        </footer>
+
+        <!-- MODAL DE SIMULADOR DE PEDIDO / CUENTA -->
+        <div
+            id="order-modal"
+            class="fixed inset-0 bg-cafe-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden"
+        >
+            <div
+                class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-cafe-200 transform scale-95 transition-all duration-300"
+                id="modal-container"
+            >
+                <div
+                    class="bg-cafe-900 p-6 text-white flex justify-between items-center"
+                >
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-cafe-500 flex items-center justify-center"
+                        >
+                            <i class="fa-solid fa-receipt text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg font-bold">
+                                Simulador de Pedido
+                            </h3>
+                            <p
+                                class="text-[10px] text-cafe-400 uppercase tracking-wider"
+                            >
+                                Planifica tu consumo o simula la cuenta
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        onclick="closeOrderModal()"
+                        class="w-8 h-8 rounded-full bg-cafe-800 hover:bg-cafe-700 flex items-center justify-center transition-colors"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div
+                    class="p-6 space-y-4 max-h-[60vh] overflow-y-auto"
+                    id="cart-items-container"
+                >
+                    <!-- Se poblará dinámicamente -->
+                    <div
+                        class="text-center py-8 text-cafe-600 space-y-3"
+                        id="empty-cart-message"
+                    >
+                        <i
+                            class="fa-solid fa-basket-shopping text-4xl text-cafe-300"
+                        ></i>
+                        <p class="font-medium text-sm">
+                            No has añadido productos aún.
+                        </p>
+                        <p class="text-xs">
+                            Usa los botones de "Añadir al Pedido" de la carta de
+                            menú para construir tu mesa digital.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-cafe-100 p-6 border-t border-cafe-200 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm text-cafe-700">
+                            <span>Subtotal de consumo</span>
+                            <span id="subtotal-val">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-cafe-700">
+                            <span>Servicio Sugerido (10%)</span>
+                            <span id="service-val">$0.00</span>
+                        </div>
+                        <div
+                            class="flex justify-between text-base font-bold text-cafe-950 pt-2 border-t border-cafe-300/60"
+                        >
+                            <span>Total de tu Cuenta</span>
+                            <span id="total-val">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button
+                            onclick="clearCart()"
+                            class="w-full bg-white border border-cafe-300 hover:bg-cafe-200/50 text-cafe-800 font-bold py-3 rounded-xl text-sm transition-colors"
+                        >
+                            Limpiar Todo
+                        </button>
+                        <button
+                            onclick="copyBillDetails()"
+                            class="w-full bg-cafe-600 hover:bg-cafe-700 text-white font-bold py-3 rounded-xl text-sm transition-colors flex items-center justify-center space-x-2"
+                        >
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copiar Cuenta</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTIFICACIONES TOAST -->
+        <div
+            id="toast"
+            class="fixed bottom-6 right-6 bg-cafe-900 border border-cafe-700 text-cafe-100 px-6 py-4 rounded-2xl shadow-xl flex items-center space-x-3 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
+        >
+            <div
+                class="w-8 h-8 rounded-full bg-cafe-500/20 text-cafe-400 flex items-center justify-center"
+            >
+                <i id="toast-icon" class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <span class="block text-sm font-semibold" id="toast-title"
+                    >Notificación</span
+                >
+                <span class="block text-xs text-cafe-400" id="toast-desc"
+                    >Detalle del aviso</span
+                >
+            </div>
+        </div>
+
+        <!-- SCRIPTS DE INTERACCIÓN Y FUNCIONALIDADES -->
+        <script>
+            // Control de encabezado transparente/opaco al hacer scroll
+            const header = document.getElementById("main-header");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) {
+                    header.classList.add("shadow-lg", "bg-cafe-950");
+                    header.classList.remove("glass-nav");
+                } else {
+                    header.classList.remove("shadow-lg", "bg-cafe-950");
+                    header.classList.add("glass-nav");
+                }
+            });
+
+            // Menú móvil toggle
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            menuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+
+            // Filtrado del menú
+            function filterMenu(category) {
+                const items = document.querySelectorAll(".menu-item");
+                const buttons = document.querySelectorAll(".menu-filter-btn");
+
+                // Actualizar botones activos
+                buttons.forEach((btn) => {
+                    btn.classList.remove("bg-cafe-500", "text-white");
+                    btn.classList.add("bg-cafe-900", "text-cafe-300");
+                });
+
+                const activeBtn = document.getElementById(`filter-${category}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove("bg-cafe-900", "text-cafe-300");
+                    activeBtn.classList.add("bg-cafe-500", "text-white");
+                }
+
+                // Filtrado visual de tarjetas
+                items.forEach((item) => {
+                    if (
+                        category === "all" ||
+                        item.getAttribute("data-category") === category
+                    ) {
+                        item.style.display = "flex";
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+            }
+
+            // --- SISTEMA DEL SIMULADOR DE PEDIDO (CARRITO) ---
+            let cart = [];
+
+            function addToSimulatedCart(name, price) {
+                const existingItem = cart.find((item) => item.name === name);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+                updateCartUI();
+                showToast("Producto añadido", `${name} se sumó al simulador.`);
+            }
+
+            function updateCartUI() {
+                const container = document.getElementById(
+                    "cart-items-container",
+                );
+                const emptyMsg = document.getElementById("empty-cart-message");
+                const badge = document.getElementById("cart-badge");
+                const badgeMobile =
+                    document.getElementById("cart-badge-mobile");
+
+                // Actualizar insignias de cantidad
+                const totalCount = cart.reduce(
+                    (acc, item) => acc + item.quantity,
+                    0,
+                );
+                if (totalCount > 0) {
+                    badge.textContent = totalCount;
+                    badge.classList.remove("hidden");
+                    badgeMobile.textContent = totalCount;
+                    badgeMobile.classList.remove("hidden");
+                } else {
+                    badge.classList.add("hidden");
+                    badgeMobile.classList.add("hidden");
+                }
+
+                // Limpiar contenedor conservando el mensaje vacío si corresponde
+                container.innerHTML = "";
+                if (cart.length === 0) {
+                    container.appendChild(emptyMsg);
+                    document.getElementById("subtotal-val").textContent =
+                        "$0.00";
+                    document.getElementById("service-val").textContent =
+                        "$0.00";
+                    document.getElementById("total-val").textContent = "$0.00";
+                    return;
+                }
+
+                // Generar elementos
+                let subtotal = 0;
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+
+                    const row = document.createElement("div");
+                    row.className =
+                        "flex items-center justify-between py-3 border-b border-cafe-100 last:border-0";
+                    row.innerHTML = `
+                    <div class="space-y-1">
+                        <span class="block font-bold text-sm text-cafe-950">${item.name}</span>
+                        <span class="block text-xs text-cafe-500">$${item.price.toFixed(2)} c/u</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex items-center space-x-2 bg-cafe-100 rounded-lg p-1">
+                            <button onclick="changeQty(${index}, -1)" class="w-6 h-6 rounded-md bg-white text-xs hover:bg-cafe-200 flex items-center justify-center font-bold text-cafe-800">-</button>
+                            <span class="text-xs font-bold px-1 text-cafe-950">${item.quantity}</span>
+                            <button onclick="changeQty(${index}, 1)" class="w-6 h-6 rounded-md bg-white text-xs hover:bg-cafe-200 flex items-center justify-center font-bold text-cafe-800">+</button>
+                        </div>
+                        <span class="font-bold text-sm text-cafe-950">$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+                    container.appendChild(row);
+                });
+
+                // Totales
+                const service = subtotal * 0.1;
+                const total = subtotal + service;
+
+                document.getElementById("subtotal-val").textContent =
+                    `$${subtotal.toFixed(2)}`;
+                document.getElementById("service-val").textContent =
+                    `$${service.toFixed(2)}`;
+                document.getElementById("total-val").textContent =
+                    `$${total.toFixed(2)}`;
+            }
+
+            function changeQty(index, delta) {
+                cart[index].quantity += delta;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+
+            function clearCart() {
+                cart = [];
+                updateCartUI();
+                showToast(
+                    "Simulador Limpio",
+                    "Se removieron todos los productos.",
+                );
+            }
+
+            // Modales de pedido
+            function openOrderModal() {
+                document
+                    .getElementById("order-modal")
+                    .classList.remove("hidden");
+            }
+
+            function closeOrderModal() {
+                document.getElementById("order-modal").classList.add("hidden");
+            }
+
+            // Copiar los detalles de la simulación de cuenta
+            function copyBillDetails() {
+                if (cart.length === 0) {
+                    showToast(
+                        "Acción Inválida",
+                        "Añade productos antes de copiar la simulación.",
+                        "fa-solid fa-triangle-exclamation",
+                    );
+                    return;
+                }
+
+                let text =
+                    "📋 MI SIMULACIÓN EN CAFÉ & COMPÁS:\n-----------------------------------\n";
+                cart.forEach((item) => {
+                    text += `• ${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)}\n`;
+                });
+                const subtotal = cart.reduce(
+                    (acc, item) => acc + item.price * item.quantity,
+                    0,
+                );
+                const service = subtotal * 0.1;
+                const total = subtotal + service;
+
+                text += `-----------------------------------\n`;
+                text += `Subtotal: $${subtotal.toFixed(2)}\n`;
+                text += `Servicio sugerido: $${service.toFixed(2)}\n`;
+                text += `Total estimado: $${total.toFixed(2)}\n`;
+                text += `📍 Av. del Compás 124 | ¡Visítanos pronto!`;
+
+                // Clipboard fallback para iFrame
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textarea);
+
+                showToast(
+                    "¡Cuenta Copiada!",
+                    "Lista para guardar o compartir en tus notas.",
+                );
+            }
+
+            // --- MANEJO DE RESERVAS ---
+            function handleReservation(event) {
+                event.preventDefault();
+
+                // Simular guardado
+                showToast(
+                    "Reserva Solicitada",
+                    "Te enviaremos un correo de confirmación pronto.",
+                );
+                document.getElementById("reservation-form").reset();
+            }
+
+            // --- SISTEMA TOAST ---
+            function showToast(title, desc, iconClass = "fa-solid fa-check") {
+                const toast = document.getElementById("toast");
+                const tTitle = document.getElementById("toast-title");
+                const tDesc = document.getElementById("toast-desc");
+                const tIcon = document.getElementById("toast-icon");
+
+                tTitle.textContent = title;
+                tDesc.textContent = desc;
+                tIcon.className = iconClass;
+
+                toast.classList.remove("translate-y-20", "opacity-0");
+                toast.classList.add("translate-y-0", "opacity-100");
+
+                setTimeout(() => {
+                    toast.classList.remove("translate-y-0", "opacity-100");
+                    toast.classList.add("translate-y-20", "opacity-0");
+                }, 3500);
+            }
+        </script>
+    </body>
+</html>
