@@ -33,7 +33,164 @@
                 Investigar y demostrar el uso de etiquetas HTML relacionadas con
                 imágenes.
             </p>
+            <hr />
         </header>
+        <main>
+            <section>
+                <article>
+                    <h3>Imágenes desde un directorio local</h3>
+                    <pre>
+                    &lt;img src="Aqui va la ruta de la imagen"&gt;
+                    </pre>
+                    <br />
+                    <img
+                        src="../img/osopolar.jpg"
+                        alt="osopolar"
+                        height="200px"
+                    />
+                    <img
+                        src="../img/viudanegra.jpg"
+                        alt="viudanegra"
+                        height="200px"
+                    />
+                </article>
+                <hr />
+                <article>
+                    <h3>Imágenes desde una dirección web</h3>
+                    <pre>
+                    &lt;img src="Aqui va la ruta web de la imagen"&gt;
+                    </pre>
+                    <img
+                        src="https://cdn0.expertoanimal.com/es/posts/5/8/3/tipos_de_serpientes_24385_orig.jpg"
+                        alt="serpiente"
+                        height="200px"
+                    />
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/6/66/Indiancobra.jpg"
+                        alt="cobra"
+                        height="200px"
+                    />
+                </article>
+                <hr />
+                <article>
+                    <h3>Imágenes como enlaces</h3>
+                    <pre>
+                    &lt;a href="enlace"&gt;
+                        &lt;img src=""&gt;
+                    &lt;/a&gt;
+                    </pre>
+                    <a href="https://www.fiec.espol.edu.ec/es" target="_blank">
+                        <img
+                            src="../img/gato.jpg"
+                            alt="Ir a FIEC"
+                            height="200px"
+                        />
+                    </a>
+                    <a href="https://www.youtube.com/" target="_blank">
+                        <img
+                            src="../img/perro.jpg"
+                            alt="Ir a youtube"
+                            height="200px"
+                        />
+                    </a>
+                </article>
+                <hr />
+                <article>
+                    <h3>Imágenes con texto alternativo</h3>
+                    <pre>
+                    &lt;img src="" alt="sirve para lectores de pantalla y SEO"&gt;
+                    </pre>
+                    <img
+                        src="../img/ballena.jpg"
+                        alt="ballena"
+                        height="200px"
+                    />
+                    <img src="../img/orca.jpg" alt="orca" height="200px" />
+                </article>
+                <hr />
+                <article>
+                    <h3>Imágenes con título</h3>
+                    <pre>
+                    &lt;img src="" title="aparece un texto al poner el cursor sobre la imagen"&gt;
+                    </pre>
+                    <img
+                        src="../img/cocodrilo.jpg"
+                        alt="cocodrilo"
+                        title="El animal con la mordida mas fuerte."
+                        height="200px"
+                    />
+                    <img
+                        src="../img/elefanteafricano.jpg"
+                        alt="cocodrilo"
+                        title="El animal terrestre mas pesado."
+                        height="200px"
+                    />
+                </article>
+                <hr />
+                <article>
+                    <h3>Imágenes con pie de foto</h3>
+                    <pre>
+                    &lt;figure&gt;
+                        &lt;img src=""&gt;
+                        &lt;figcaption&gt;
+                            Aqui va el pie de foto
+                        &lt;/figcaption&gt;
+                    &lt;/figure&gt;
+                    </pre>
+                    <figure>
+                        <img
+                            src="../img/piqueropatasazules.jpg"
+                            alt="piquero patas azules"
+                            height="200px"
+                        />
+                        <figcaption>
+                            Animal endemico de las Islas Galapagos.
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <img
+                            src="../img/condor.jpg"
+                            alt="condor"
+                            height="200px"
+                        />
+                        <figcaption>
+                            Se encuentra en peligro de extinción.
+                        </figcaption>
+                    </figure>
+                </article>
+                <hr />
+                <article>
+                    <h3>Mapa de imagen</h3>
+
+                    <pre>
+                    &lt;img src="" usemap="#map"&gt;
+                    &lt;map name="map"&gt;
+                        coords="152,79,104,34"
+                        shape="rect"
+                        title="Encontraste el tesoro"
+                    &lt;/map&gt;
+                    </pre>
+                    <img
+                        src="../img/rana.jpg"
+                        usemap="#mi-mapa1"
+                        alt="Mapa"
+                        height="200px"
+                    />
+
+                    <map name="mi-mapa1">
+                        <area
+                            target=""
+                            alt=""
+                            title="Encontraste el tesoro"
+                            href="https://static.vecteezy.com/system/resources/thumbnails/035/328/945/small/ai-generated-bitcoin-cryptocurrency-coin-on-the-background-of-the-financial-chart-and-graph-photo.jpg"
+                            coords="152,79,104,34"
+                            shape="rect"
+                        />
+                    </map>
+                </article>
+                <hr />
+            </section>
+        </main>
         <footer>
             <small>Desarollado por Xavier Guzman</small><br />
             <small>Contacto: </small>

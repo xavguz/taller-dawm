@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es">
-    <head> </head>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Audio</title>
+    </head>
     <body>
         <header>
             <nav>
@@ -23,7 +27,48 @@
                     <a href="./hipervinculos.html">Lsistas</a>
                 </p>
             </nav>
+            <hr />
+            <h2>Audio en HTML</h2>
+            <p>
+                Investigar y demostrar el uso de etiquetas HTML relacionadas con
+                audio.
+            </p>
+            <pre>
+            &lt;audio controls&gt;
+                &lt;source src="" type=""/li&gt;
+                Tu navegador no soporta el elemento de audio.
+            &lt;/audio&gt;
+            </pre>
+            <hr />
         </header>
+        <main>
+            <section>
+                <article>
+                    <h3>Audios desde carpeta local</h3>
+                    <audio controls>
+                        <source src="../audio/efectos.mp3" type="audio/mpeg" />
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                    <audio controls autoplay>
+                        <source src="../audio/risa.mp3" type="audio/mpeg" />
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                    <audio controls>
+                        <source src="../audio/intro.mp3" type="audio/mpeg" />
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                </article>
+                <hr />
+                <article>
+                    <h3>Audio desde URL externa</h3>
+                    <audio controls>
+                        <source src="../audio/cancion.mp3" type="audio/mpeg" />
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                </article>
+                <hr />
+            </section>
+        </main>
         <footer>
             <small>Desarollado por Xavier Guzman</small><br />
             <small>Contacto: </small>
